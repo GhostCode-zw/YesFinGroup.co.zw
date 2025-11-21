@@ -1,0 +1,262 @@
+/* --- CSS Variables inspired by style.css --- */
+:root {
+    --primary-teal: #204e5f; /* From style.css --cta-teal */
+    --accent-orange: #fbb03b; /* From style.css --orange */
+    --text-dark: #333333;
+    --text-light: #ffffff;
+    --bg-light: #f4f7f6;
+    --card-radius: 12px;
+    --transition-speed: 0.3s ease-out;
+    --shadow-light: rgba(0,0,0,0.1);
+    --shadow-hover: rgba(0,0,0,0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif; /* Matching style.css */
+}
+
+body {
+    background-color: var(--bg-light);
+    min-height: 100vh;
+    color: var(--text-dark);
+    scroll-behavior: smooth;
+}
+
+/* --- Main Section Styling --- */
+.contact-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 50px;
+    padding-bottom: 20px;
+    position: relative;
+}
+
+.section-header h2 {
+    font-size: 2.8rem;
+    color: var(--primary-teal);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.section-header p {
+    font-size: 1.1rem;
+    color: var(--text-dark);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+    opacity: 0.8;
+}
+
+.section-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70px;
+    height: 3px;
+    background-color: var(--primary-teal);
+    border-radius: 2px;
+}
+
+/* --- Branches Grid --- */
+.branches-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+    gap: 30px;
+}
+
+/* --- Branch Card --- */
+.branch-card {
+    display: flex;
+    background: white;
+    border-radius: var(--card-radius);
+    overflow: hidden;
+    box-shadow: 0 4px 15px var(--shadow-light);
+    transition: all var(--transition-speed);
+}
+
+.branch-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px var(--shadow-hover);
+}
+
+/* --- Left Side (Address - Dark Teal) --- */
+.card-left {
+    background-color: var(--primary-teal);
+    color: var(--text-light);
+    padding: 30px;
+    flex: 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.card-heading {
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin-bottom: 5px;
+    opacity: 0.9;
+}
+
+.card-underline {
+    width: 40px;
+    height: 2px;
+    background-color: rgba(255,255,255,0.4);
+    margin-bottom: 20px;
+}
+
+.branch-name {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+}
+
+.contact-list {
+    list-style: none;
+}
+
+.contact-list li {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 15px;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.contact-list li i {
+    margin-right: 15px;
+    margin-top: 3px;
+    font-size: 1.1rem;
+    color: var(--accent-orange);
+    transition: transform var(--transition-speed);
+}
+
+.branch-card:hover .contact-list li i {
+    transform: translateY(-2px);
+}
+
+/* --- Right Side (Opening Hours - White) --- */
+.card-right {
+    padding: 30px;
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-left: 1px solid #eee;
+}
+
+.card-right .card-heading {
+    color: var(--primary-teal);
+    font-weight: 600;
+}
+
+.card-right .card-underline {
+    background-color: var(--primary-teal);
+    opacity: 0.7;
+}
+
+.hours-list {
+    list-style: none;
+    margin-top: 20px;
+}
+
+.hours-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    color: var(--text-dark);
+    font-weight: 500;
+}
+
+.hours-list li:last-child {
+    margin-bottom: 0;
+}
+
+/* Time Pill */
+.time-pill {
+    background-color: var(--accent-orange);
+    color: white;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.time-pill i {
+    margin-left: 8px;
+    font-size: 0.8rem;
+}
+
+.branch-card:hover .time-pill {
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* --- AOS Animations --- */
+[data-aos="slide-up"] {
+    transform: translateY(30px);
+    opacity: 0;
+    transition-property: transform, opacity;
+}
+[data-aos="slide-up"].aos-animate {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* --- Responsive --- */
+@media (max-width: 1100px) {
+    .branches-grid {
+        grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .section-header h2 {
+        font-size: 2.2rem;
+    }
+    .section-header p {
+        font-size: 1rem;
+    }
+    .branches-grid {
+        grid-template-columns: 1fr;
+    }
+    .branch-card {
+        flex-direction: column;
+    }
+    .card-left, .card-right {
+        flex: auto;
+        width: 100%;
+        padding: 25px;
+    }
+    .card-right {
+        border-left: none;
+        border-top: 1px solid #eee;
+    }
+    .branch-name {
+        font-size: 1.4rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .contact-section {
+        padding: 40px 15px;
+    }
+}

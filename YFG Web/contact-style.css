@@ -1,0 +1,333 @@
+/* --- CSS Variables & Global Resets --- */
+:root {
+    --primary-teal: #1e5266;
+    --accent-orange: #f7a823;
+    --text-dark: #222;
+    --text-light: #ffffff;
+    --bg-dark: #0a1128; /* A darker, rich background for contrast */
+    --bg-gradient-start: #0a1128;
+    --bg-gradient-end: #03081e;
+    --card-glass-bg: rgba(255, 255, 255, 0.08); /* Frosted glass effect */
+    --card-glass-border: rgba(255, 255, 255, 0.15);
+    --card-hover-shadow: rgba(30, 82, 102, 0.4);
+    --transition-fast: 0.2s ease-out;
+    --transition-medium: 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); /* Smoother */
+    --transition-slow: 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+    min-height: 100vh;
+    color: var(--text-light);
+    overflow-x: hidden; /* Prevent horizontal scroll from animations */
+    scroll-behavior: smooth;
+}
+
+/* --- Parallax Background Effect --- */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('https://images.unsplash.com/photo-1542831371-d64803a0df47?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80') no-repeat center center/cover;
+    opacity: 0.05; /* Very subtle background image */
+    transform: scale(1.1); /* Slightly zoomed for parallax */
+    z-index: -1;
+    animation: backgroundParallax 60s linear infinite; /* Slow, continuous parallax */
+}
+@keyframes backgroundParallax {
+    0% { background-position: 0% 0%; }
+    25% { background-position: 100% 0%; }
+    50% { background-position: 100% 100%; }
+    75% { background-position: 0% 100%; }
+    100% { background-position: 0% 0%; }
+}
+
+/* --- Main Section Styling --- */
+.contact-section {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 80px 20px;
+    position: relative;
+    z-index: 1; /* Ensure content is above parallax background */
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 70px;
+    position: relative;
+    padding-bottom: 20px;
+}
+
+.section-header h2 {
+    font-size: 3.8rem; /* Larger, bolder title */
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    text-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.section-header p {
+    font-size: 1.3rem;
+    color: rgba(255, 255, 255, 0.7);
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* Underline effect with a subtle gradient */
+.section-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent-orange), var(--primary-teal));
+    border-radius: 2px;
+}
+
+/* --- The Dynamic Grid Container --- */
+.branches-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Default 3 columns */
+    grid-auto-rows: minmax(auto, 1fr); /* Allow rows to size naturally but keep them uniform if possible */
+    gap: 40px; /* Increased gap */
+    grid-template-areas:
+        "harare harare bulawayo"
+        "masvingo gokwe gokwe"
+        "mutoko nembudziya rusape"; /* Custom layout for aesthetic variation */
+}
+
+/* Assigning grid areas for specific cards */
+.branch-card.harare { grid-area: harare; }
+.branch-card.gokwe { grid-area: gokwe; }
+.branch-card.bulawayo { grid-area: bulawayo; }
+.branch-card.masvingo { grid-area: masvingo; }
+.branch-card.mutoko { grid-area: mutoko; }
+.branch-card.nembudziya { grid-area: nembudziya; }
+.branch-card.rusape { grid-area: rusape; }
+
+/* --- Individual Branch Card (Glassmorphism + Animations) --- */
+.branch-card {
+    display: flex;
+    flex-direction: column; /* Stack contents vertically by default */
+    background: var(--card-glass-bg);
+    backdrop-filter: blur(10px); /* Frosted glass effect */
+    border: 1px solid var(--card-glass-border);
+    border-radius: 20px; /* More rounded corners */
+    padding: 30px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+    transition: all var(--transition-medium);
+    position: relative; /* Needed for pseudo-elements and glow */
+    overflow: hidden; /* To contain pseudo-elements */
+    transform-style: preserve-3d; /* For 3D transform on hover */
+}
+
+/* Card Pseudo-element for inner glow/border on hover */
+.branch-card::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    right: -1px;
+    bottom: -1px;
+    border-radius: 20px;
+    background: linear-gradient(45deg, var(--accent-orange), var(--primary-teal));
+    z-index: -1;
+    opacity: 0;
+    transition: opacity var(--transition-medium);
+    filter: blur(8px); /* Subtle glow effect */
+}
+
+.branch-card:hover::before {
+    opacity: 0.6; /* Show glow on hover */
+}
+
+/* Hover Animation for Card */
+.branch-card:hover {
+    transform: translateY(-15px) scale(1.02) translateZ(10px); /* Lift and slightly zoom with Z-index for 3D feel */
+    box-shadow: 0 20px 40px var(--card-hover-shadow);
+}
+
+/* --- Card Content --- */
+.card-content {
+    flex-grow: 1; /* Makes content push hours to bottom if space allows */
+    display: flex;
+    flex-direction: column;
+}
+
+.branch-header {
+    margin-bottom: 25px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    padding-bottom: 15px;
+    position: relative;
+}
+
+.branch-header .sub-heading {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--accent-orange);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.branch-header .branch-name {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-light);
+    line-height: 1.2;
+}
+
+.contact-info {
+    list-style: none;
+    margin-bottom: 30px;
+}
+
+.contact-info li {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 15px;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.contact-info li i {
+    margin-right: 15px;
+    margin-top: 2px;
+    font-size: 1.2rem;
+    color: var(--accent-orange); /* Accent color for icons */
+    transition: transform var(--transition-fast);
+}
+
+/* Icon bounce on card hover */
+.branch-card:hover .contact-info li i {
+    transform: translateY(-3px);
+}
+
+/* --- Opening Hours Section --- */
+.opening-hours {
+    margin-top: auto; /* Pushes hours to the bottom */
+    border-top: 1px solid rgba(255,255,255,0.2);
+    padding-top: 20px;
+}
+
+.opening-hours .sub-heading {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--accent-orange);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.hours-list {
+    list-style: none;
+}
+
+.hours-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    color: var(--text-light);
+    font-weight: 500;
+    font-size: 1.05rem;
+}
+
+.hours-list li:last-child {
+    margin-bottom: 0;
+}
+
+/* The orange time badge - now with gradient and more pop */
+.time-pill {
+    background: linear-gradient(90deg, var(--accent-orange), #ffc107);
+    color: var(--bg-dark); /* Dark text on bright pill */
+    padding: 8px 15px;
+    border-radius: 25px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: all var(--transition-fast);
+}
+
+.time-pill i {
+    margin-left: 8px;
+    font-size: 0.8rem;
+    color: var(--bg-dark);
+}
+
+/* Time pill hover animation (more pronounced) */
+.branch-card:hover .time-pill {
+    transform: scale(1.08);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+    background: linear-gradient(90deg, #ffc107, var(--accent-orange)); /* Invert gradient on hover */
+}
+
+/* --- AOS Custom Animations --- */
+[data-aos="slide-up-grow"] {
+    transform: translateY(50px) scale(0.9);
+    opacity: 0;
+    transition-property: transform, opacity;
+}
+[data-aos="slide-up-grow"].aos-animate {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 1200px) {
+    .branches-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 columns on medium screens */
+        grid-template-areas: none; /* Reset custom areas for more flexible 2-col layout */
+        grid-auto-rows: minmax(auto, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .section-header h2 {
+        font-size: 2.8rem;
+    }
+    .section-header p {
+        font-size: 1rem;
+    }
+    .branches-grid {
+        grid-template-columns: 1fr; /* 1 column on small screens */
+        grid-template-areas: none;
+    }
+    .branch-card {
+        padding: 25px;
+    }
+    .branch-header .branch-name {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .section-header h2 {
+        font-size: 2.2rem;
+    }
+    .contact-section {
+        padding: 50px 15px;
+    }
+    .time-pill {
+        padding: 6px 10px;
+        font-size: 0.8rem;
+    }
+}

@@ -1,0 +1,578 @@
+<!Doctype html>
+<html lang="en">    
+    <head>
+    <link rel="stylesheet" href="services-style.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style-about.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+        
+    <style>
+        /* Services Page Styles - Unified Design */
+
+        :root {
+            --teal: #204e5f;
+            --orange: #fbb03b;
+            --white: #ffffff;
+            --bg-light: #f0f4f5;
+            --text-color: #444;
+            --glass-card-bg: rgba(255, 255, 255, 0.9);
+            --glass-card-border: rgba(255, 255, 255, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body { 
+            margin: 0; 
+            font-family: 'Montserrat', sans-serif; 
+            overflow-x: hidden; 
+            background-color: var(--bg-light); 
+        }
+
+        /* === HERO SECTION === */
+        .services-hero {
+            position: relative;
+            height: 100vh;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(32, 78, 95, 0.9), rgba(32, 78, 95, 0.6));
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            max-width: 800px;
+            padding: 0 20px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+            font-weight: 400;
+        }
+
+        .breadcrumb-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+            margin-top: 1rem;
+        }
+
+        .breadcrumb-box a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .breadcrumb-box a:hover {
+            color: var(--orange);
+        }
+
+        .breadcrumb-box .active {
+            color: var(--orange);
+            font-weight: 600;
+        }
+
+        .custom-shape-divider-bottom {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+            z-index: 4;
+        }
+
+        .custom-shape-divider-bottom svg {
+            position: relative;
+            display: block;
+            width: calc(100% + 1.3px);
+            height: 120px;
+        }
+
+        .shape-fill {
+            fill: #ffffff;
+        }
+
+        /* === LOAN OFFERINGS SECTION === */
+        .loan-offerings {
+            padding: 100px 20px;
+            background-color: var(--bg-light);
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .loan-offerings-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .loan-offerings-header h4 {
+            color: var(--orange);
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .loan-offerings-header h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            color: var(--teal);
+            text-transform: uppercase;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .loan-offerings-header h2::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--orange);
+        }
+
+        .loan-offerings-header p {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 700px;
+            margin: 20px auto 0;
+            line-height: 1.8;
+        }
+
+        /* === LOAN GRID === */
+        .loan-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        /* === LOAN CARDS (Glassmorphism Style) === */
+        .loan-card {
+            background: var(--glass-card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            padding: 40px 30px;
+            transition: all 0.4s ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInSlideUp 0.6s ease-out forwards;
+        }
+
+        .loan-card:nth-child(1) { animation-delay: 0.1s; }
+        .loan-card:nth-child(2) { animation-delay: 0.2s; }
+        .loan-card:nth-child(3) { animation-delay: 0.3s; }
+        .loan-card:nth-child(4) { animation-delay: 0.4s; }
+        .loan-card:nth-child(5) { animation-delay: 0.5s; }
+        .loan-card:nth-child(6) { animation-delay: 0.6s; }
+
+        /* Hover effects */
+        .loan-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+            border-color: var(--orange);
+        }
+
+        /* Decorative corner accent */
+        .loan-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--orange), transparent);
+            border-radius: 0 20px 0 100%;
+            opacity: 0.3;
+            transition: all 0.4s ease;
+        }
+
+        .loan-card:hover::before {
+            width: 120px;
+            height: 120px;
+            opacity: 0.5;
+        }
+
+        /* Card Icon */
+        .card-icon {
+            font-size: 3.5rem;
+            color: var(--teal);
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            position: relative;
+            z-index: 1;
+            transition: all 0.4s ease;
+        }
+
+        .loan-card:hover .card-icon {
+            transform: scale(1.1) rotateY(360deg);
+            color: var(--orange);
+        }
+
+        /* Loan Title */
+        .loan-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--teal);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Requirements Text */
+        .loan-requirements {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            min-height: 80px;
+        }
+
+        /* Apply Button */
+        .apply-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--orange), #f9a825);
+            color: white;
+            padding: 15px 35px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(251, 176, 59, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .apply-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .apply-btn:hover::before {
+            left: 100%;
+        }
+
+        .apply-btn:hover {
+            background: linear-gradient(135deg, var(--teal), #153e4d);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(32, 78, 95, 0.4);
+        }
+
+        .apply-btn i {
+            transition: transform 0.3s ease;
+        }
+
+        .apply-btn:hover i {
+            transform: translateX(5px);
+        }
+
+        /* === ANIMATIONS === */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* === RESPONSIVE DESIGN === */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .loan-offerings {
+                padding: 60px 20px;
+            }
+
+            .loan-offerings-header h2 {
+                font-size: 2rem;
+            }
+
+            .loan-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .loan-offerings-header h2 {
+                font-size: 1.8rem;
+            }
+
+            .loan-card {
+                padding: 30px 20px;
+            }
+
+            .card-icon {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+    </head>
+    <body>
+          <section class="header">
+            <nav>
+                <a href="index.html"><img src="images\YFG-logo.png"></a>
+                <div class="nav-links">
+                    <li><a href="index.html">HOME</a></li>
+                    <li><a href="about.html">ABOUT</a></li>
+                    <li><a href="How to apply.html">HOW TO APPLY</a></li>
+                    
+                    <li><a href="services.html">SERVICES</a></li>
+                    <li><a href="contact.html">CONTACT US</a></li>
+                </div>
+            </nav>
+<header class="hero-section">
+        <div class="hero-overlay"></div>
+        
+        <div class="hero-content">
+            <h1 class="hero-title">Our Services</h1>
+            <p class="hero-subtitle">Tailored financial solutions designed for your growth.</p>
+            <div class="breadcrumbs">
+                Home / Services
+            </div>
+        </div>
+    </header>
+
+
+
+    <div style="height: 50px; padding: 20px; text-align: center;">
+
+    </div>
+    <section class="loan-offerings">
+        <div class="loan-offerings-header">
+            <h4>Services Offered by Yes Financial Group</h4>
+            <h2>Types of Loans We Offer</h2>
+            <p>In our mission to provide the most innovative micro-financing solutions dedicated to small and medium enterprises and individuals in Zimbabwe, we have the following loan types:</p>
+        </div>
+
+        <div class="loan-grid">
+            <div class="loan-card">
+                <div class="card-icon"><i class="fas fa-dollar-sign"></i></div>
+                <h3 class="loan-title">SSB USD Long Term Loan</h3>
+                <p class="loan-requirements">
+                    Requirements:<br>
+                    Current payslip & National ID
+                </p>
+                <a href="https://yesfingroup.qatctech.com/diy/transition" class="apply-btn">
+                    APPLY NOW <i class="fas fa-chevron-right"></i><i class="fas fa-chevron-right"></i>
+                </a>
+            </div>
+
+            <div class="loan-card">
+                <div class="card-icon"><i class="fas fa-money-bill-wave"></i></div>
+                <h3 class="loan-title">SSB ZWL Long Term Loan</h3>
+                <p class="loan-requirements">
+                    Requirements:<br>
+                    Current payslip & National ID
+                </p>
+                <a href="https://yesfingroup.qatctech.com/diy/transition" class="apply-btn">
+                    APPLY NOW <i class="fas fa-chevron-right"></i><i class="fas fa-chevron-right"></i>
+                </a>
+            </div>
+
+            <div class="loan-card">
+                <div class="card-icon"><i class="fas fa-calendar-day"></i></div>
+                <h3 class="loan-title">SSB Pay Day Loans</h3>
+                <p class="loan-requirements">
+                    Requirements:<br>
+                    Current payslip & National ID
+                </p>
+                <a href="https://yesfingroup.qatctech.com/diy/transition" class="apply-btn">
+                    APPLY NOW <i class="fas fa-chevron-right"></i><i class="fas fa-chevron-right"></i>
+                </a>
+            </div>
+
+            <div class="loan-card">
+                <div class="card-icon"><i class="fas fa-coins"></i></div>
+                <h3 class="loan-title">Cash Long Term Loans</h3>
+                <p class="loan-requirements">
+                    Requirements:<br>
+                    Current payslip & National ID
+                </p>
+                <a href="https://yesfingroup.qatctech.com/diy/transition" class="apply-btn">
+                    APPLY NOW <i class="fas fa-chevron-right"></i><i class="fas fa-chevron-right"></i>
+                </a>
+            </div>
+
+            <div class="loan-card">
+                <div class="card-icon"><i class="fas fa-building"></i></div>
+                <h3 class="loan-title">Business Loans</h3>
+                <p class="loan-requirements">
+                    Requirements:<br>
+                    Payslip, confirmation of employment, 3 months USD Bank statement
+                </p>
+                <a href="https://yesfingroup.qatctech.com/diy/transition" class="apply-btn">
+                    APPLY NOW <i class="fas fa-chevron-right"></i><i class="fas fa-chevron-right"></i>
+                </a>
+            </div>
+
+            <div class="loan-card">
+                <div class="card-icon"><i class="fas fa-hand-holding-usd"></i></div>
+                <h3 class="loan-title">Pension Loans (PSB) USD Loans</h3>
+                <p class="loan-requirements">
+                    Requirements:<br>
+                    Current payslip & National ID<br>
+                    Tenure: 1 - 6 months
+                </p>
+                <a href="https://yesfingroup.qatctech.com/diy/transition" class="apply-btn">
+                    APPLY NOW <i class="fas fa-chevron-right"></i><i class="fas fa-chevron-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+    <footer class="site-footer">
+        <div class="footer-content">
+
+            <div class="footer-col">
+                <h3>Contact Us</h3>
+                <p>
+                    Office #7, 5th Floor,<br>
+                    Tanganyika House Building,<br>
+                    Cnr Kwame & Third strt,<br>
+                    HARARE.
+                </p>
+                <a href="mailto:info@yesfingroup.co.zw">info@yesfingroup.co.zw</a>
+                <a href="tel:0779398229">0779 398 229</a>
+            </div>
+
+            <div class="footer-col">
+                <h3>Our Services</h3>
+                <a href="services.html">SSB USD Long Term Loans</a>
+                <a href="services.html">SSB ZWL Long Term Loans</a>
+                <a href="services.html">SSB Pay Day Loans</a>
+                <a href="services.html">Cash Long Term Loans</a>
+                <a href="services.html">Business Loans</a>
+                <a href="services.html">Pension Loans (PSB) USD Loans</a>
+            </div>
+
+            <div class="footer-col">
+                <h3>Main Links</h3>
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="services.html">Our Services</a>
+                <a href="How to apply.html">How To Apply</a>
+                <a href="contact.html">Contact Us</a>
+            </div>
+
+            <div class="footer-col">
+                <div class="logo-box">
+                    <img src="images\YFG-logo.png" alt="YES Financial Group">
+                </div>
+                <p class="slogan">YOUR SUCCESS IS OUR BUSINESS.</p>
+                <div class="footer-socials">
+                    <a href="contact.html"><i class="fab fa-facebook-f"></i></a>
+                    <a href="contact.html"><i class="fab fa-twitter"></i></a>
+                    <a href="contact.html"><i class="fab fa-youtube"></i></a>
+                    <a href="contact.html"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="copyright">
+                Copyright &copy;2025 YES Financial Group.
+            </div>
+            <div class="powered-by">
+                Powered by <a href="#">Ghost||Code zw 23</a>
+            </div>
+        </div>
+
+        <a href="https://wa.me/263779398229" class="float-whatsapp" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+
+        <a href="#" class="scroll-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
+            <i class="fas fa-chevron-up"></i>
+        </a>
+    </footer>
+    </body>
+</html>
+

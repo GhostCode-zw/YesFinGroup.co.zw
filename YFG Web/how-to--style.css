@@ -1,0 +1,387 @@
+:root {
+            --teal: #204e5f;
+            --orange: #fbb03b;
+            --white: #ffffff;
+            --bg-light: #f0f4f5;
+            --text-color: #444;
+        }
+
+        body { margin: 0; font-family: 'Montserrat', sans-serif; overflow-x: hidden; background-color: var(--bg-light); }
+
+        /* --- Section Container --- */
+        .process-section {
+            padding: 100px 20px;
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Section Heading */
+        .process-header {
+            text-align: center;
+            margin-bottom: 100px;
+        }
+
+        .process-header h2 {
+            color: var(--teal);
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+        
+        .process-header p {
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- The Timeline Connector (The Central Line) --- */
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 200px; /* Start below header */
+            bottom: 100px;
+            width: 4px;
+            background: repeating-linear-gradient(to bottom, var(--teal) 0, var(--teal) 10px, transparent 10px, transparent 20px);
+            transform: translateX(-50%);
+            z-index: 0;
+        }
+
+        /* --- The Step Row --- */
+        .step-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 100px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Content Layout */
+        .step-content {
+            width: 50%;
+            padding: 0 40px;
+            position: relative;
+        }
+
+        .step-image-container {
+            width: 50%;
+            padding: 0 40px;
+            text-align: center;
+        }
+
+        /* Image Styling */
+        .step-img-box {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            height: 300px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+            transition: transform 0.5s ease;
+        }
+
+        .step-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .step-row:hover .step-img-box img {
+            transform: scale(1.1); /* Subtle zoom inside box */
+        }
+        
+        .step-row:hover .step-img-box {
+            transform: translateY(-10px); /* Lift box */
+        }
+
+        /* Text Styling (Glassmorphism Card) */
+        .step-text-card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--orange);
+            position: relative;
+        }
+
+        /* The Number Badge */
+        .step-number {
+            position: absolute;
+            top: -25px;
+            width: 50px;
+            height: 50px;
+            background: var(--teal);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 800;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 15px rgba(32, 78, 95, 0.3);
+            border: 3px solid var(--white);
+        }
+
+        .step-row:nth-child(odd) .step-number { left: 20px; }
+        .step-row:nth-child(even) .step-number { right: 20px; }
+
+        .step-title {
+            font-size: 1.5rem;
+            color: var(--teal);
+            font-weight: 700;
+            margin: 10px 0 15px 0;
+            text-transform: uppercase;
+        }
+
+        .step-desc {
+            line-height: 1.6;
+            color: var(--text-color);
+        }
+
+        /* --- Alternating Layout Logic --- */
+        
+        /* Odd Steps (Image Left, Text Right) */
+        .step-row:nth-child(odd) {
+            flex-direction: row-reverse; /* Swaps the order */
+        }
+
+        .step-row:nth-child(odd) .step-text-card {
+            transform: translateX(-50px); /* Pull text further over center line to prevent overlap */
+        }
+
+        /* Even Steps (Text Left, Image Right) */
+        .step-row:nth-child(even) .step-text-card {
+            transform: translateX(50px); /* Pull text further over center line to prevent overlap */
+            border-left: none;
+            border-right: 5px solid var(--orange);
+            text-align: right;
+        }
+
+        /* --- Scroll Animation Classes (Controlled by JS) --- */
+        .hidden-left { opacity: 0; transform: translateX(-100px); transition: all 1s ease; }
+        .hidden-right { opacity: 0; transform: translateX(100px); transition: all 1s ease; }
+        .show-element { opacity: 1; transform: translateX(0) !important; }
+
+        /* --- CTA Button at Bottom --- */
+        .final-cta {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .download-btn {
+            background-color: var(--orange);
+            color: var(--white);
+            padding: 18px 40px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            box-shadow: 0 10px 20px rgba(251, 176, 59, 0.4);
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .download-btn:hover {
+            background-color: var(--teal);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(32, 78, 95, 0.4);
+        }
+
+        /* --- Download Section --- */
+        :root {
+            --teal: #204e5f;
+            --orange: #fbb03b;
+            --white: #ffffff;
+            --light-gray-bg: #f5f5f5; /* For the surrounding page */
+            --glass-card-bg: rgba(255, 255, 255, 0.15); /* Transparent white */
+            --glass-card-border: rgba(255, 255, 255, 0.3);
+            --button-shadow-color: rgba(251, 176, 59, 0.4);
+            --teal-overlay: rgba(32, 78, 95, 0.9);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--light-gray-bg);
+            overflow-x: hidden;
+        }
+
+        /* --- Main Section Container --- */
+        .download-section {
+            position: relative;
+            padding: 100px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 80vh; /* Make it tall enough to feel impactful */
+            min-height: 600px;
+            background-image: url('https://images.unsplash.com/photo-1549923746-c502d480d281?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Parallax effect */
+        }
+
+        /* Overlay for readability */
+        .download-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--teal-overlay);
+            z-index: 0;
+        }
+
+        /* --- The Floating Download Card --- */
+        .download-card {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            max-width: 900px; /* Wider card */
+            width: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3); /* Stronger shadow */
+            backdrop-filter: blur(8px); /* Glassmorphism effect */
+            background: var(--glass-card-bg); /* Semi-transparent background */
+            border: 1px solid var(--glass-card-border);
+            opacity: 0;
+            transform: translateY(30px) scale(0.95);
+            animation: fadeInSlideUp 0.8s ease-out forwards;
+        }
+
+        /* Left side: Buttons */
+        .download-links-col {
+            flex: 1;
+            padding: 50px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start; /* Align text to left */
+            background: rgba(32, 78, 95, 0.85); /* Slightly darker teal background for buttons */
+        }
+
+        .download-links-col h3 {
+            color: var(--white);
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .download-links-col h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--orange);
+        }
+
+        /* Download Button Styling */
+        .download-btn {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background-color: var(--orange);
+            color: var(--white);
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px var(--button-shadow-color);
+            width: 100%; /* Make buttons full width */
+            max-width: 300px; /* Limit button width for aesthetics */
+            text-align: left;
+        }
+
+        .download-btn:last-child { margin-bottom: 0; }
+
+        .download-btn .icon {
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        /* Button Hover Effects */
+        .download-btn:hover {
+            background-color: var(--white);
+            color: var(--teal);
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .download-btn:hover .icon {
+            transform: translateX(5px) scale(1.1);
+            color: var(--orange); /* Icon turns orange on hover */
+        }
+
+        /* Right side: Image */
+        .download-image-col {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .download-image-col img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 15px; /* Match card radius */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transform: rotateZ(2deg) scale(1.02); /* Subtle tilt for dynamism */
+            transition: all 0.5s ease;
+        }
+
+        .download-card:hover .download-image-col img {
+            transform: rotateZ(0deg) scale(1); /* Straighten up on hover */
+        }
+
+        /* --- Animations --- */
+        @keyframes fadeInSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 900px) {
+            .timeline-line { display: none; } /* Hide line on mobile */
+            .step-row, .step-row:nth-child(odd) { flex-direction: column; margin-bottom: 60px; }
+            .step-content, .step-image-container { width: 100%; padding: 0; }
+            .step-image-container { margin-bottom: 30px; }
+            .step-text-card { transform: none !important; text-align: center !important; border: none; border-top: 4px solid var(--orange); }
+            .step-number { left: 50%; transform: translateX(-50%); }
+        }
+
+        @media (max-width: 800px) {
+            .download-card {
+                flex-direction: column;
+                max-width: 90%;
+            }
+            .download-links-col {
+                padding: 40px 25px;
+                text-align: center;
+                align-items: center; /* Center buttons on mobile */
+            }
+            .download-links-col h3 { margin-bottom: 30px; font-size: 1.8rem; }
+            .download-links-col h3::after { left: 50%; transform: translateX(-50%); }
+            .download-section { height: auto; min-height: unset; padding: 60px 20px; }
+        }
+
+        

@@ -1,0 +1,624 @@
+<!Doctype>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"
+    <link rel="stylesheet" href="contact-new-style.css">
+    <style>
+        :root {
+            --teal: #204e5f;
+            --orange: #fbb03b;
+            --white: #ffffff;
+            --bg-light: #f0f4f5;
+            --text-color: #444;
+            --card-bg: rgba(255, 255, 255, 0.95);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        /* Contact Section Container */
+        .contact-section {
+            padding: 100px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* Section Header */
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .section-header h2 {
+            color: var(--teal);
+            font-size: 2.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--orange);
+        }
+
+        .section-header p {
+            color: #666;
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 30px auto 0;
+            line-height: 1.7;
+        }
+
+        /* Branches Grid */
+        .branches-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(550px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        /* Branch Card */
+        .branch-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            display: flex;
+            gap: 40px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(40px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .branch-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--teal), var(--orange));
+            transition: width 0.4s ease;
+        }
+
+        .branch-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .branch-card:hover::before {
+            width: 100%;
+            opacity: 0.05;
+        }
+
+        /* Staggered animation delays */
+        .branch-card:nth-child(1) { animation-delay: 0.1s; }
+        .branch-card:nth-child(2) { animation-delay: 0.2s; }
+        .branch-card:nth-child(3) { animation-delay: 0.3s; }
+        .branch-card:nth-child(4) { animation-delay: 0.4s; }
+        .branch-card:nth-child(5) { animation-delay: 0.5s; }
+        .branch-card:nth-child(6) { animation-delay: 0.6s; }
+        .branch-card:nth-child(7) { animation-delay: 0.7s; }
+
+        /* Card Left (Address) */
+        .card-left {
+            flex: 1;
+        }
+
+        .card-heading {
+            color: var(--teal);
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .card-underline {
+            width: 40px;
+            height: 3px;
+            background: var(--orange);
+            margin-bottom: 20px;
+        }
+
+        .branch-name {
+            color: var(--teal);
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+
+        /* Contact List */
+        .contact-list {
+            list-style: none;
+        }
+
+        .contact-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 15px;
+            color: var(--text-color);
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+
+        .contact-list li:hover {
+            color: var(--teal);
+            transform: translateX(5px);
+        }
+
+        .contact-list li i {
+            color: var(--orange);
+            font-size: 1.1rem;
+            margin-top: 3px;
+            min-width: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-list li:hover i {
+            transform: scale(1.2);
+        }
+
+        /* Card Right (Hours) */
+        .card-right {
+            flex: 1;
+            padding-left: 30px;
+            border-left: 2px solid rgba(32, 78, 95, 0.1);
+        }
+
+        /* Hours List */
+        .hours-list {
+            list-style: none;
+        }
+
+        .hours-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .hours-list li span {
+            font-weight: 600;
+            color: var(--teal);
+        }
+
+        /* Time Pill */
+        .time-pill {
+            background: linear-gradient(135deg, var(--teal), #2a6478);
+            color: var(--white);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(32, 78, 95, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .time-pill:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(32, 78, 95, 0.3);
+        }
+
+        .time-pill i {
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .branches-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .contact-section {
+                padding: 60px 15px;
+            }
+
+            .section-header h2 {
+                font-size: 2.2rem;
+            }
+
+            .section-header p {
+                font-size: 1rem;
+            }
+
+            .branch-card {
+                flex-direction: column;
+                padding: 30px;
+                gap: 30px;
+            }
+
+            .card-right {
+                padding-left: 0;
+                border-left: none;
+                border-top: 2px solid rgba(32, 78, 95, 0.1);
+                padding-top: 30px;
+            }
+
+            .branch-name {
+                font-size: 1.5rem;
+            }
+
+            .hours-list li {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .time-pill {
+                align-self: flex-start;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .section-header h2 {
+                font-size: 1.8rem;
+            }
+
+            .branches-grid {
+                gap: 25px;
+            }
+
+            .contact-list li {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+
+        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="style-about.css">
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    </head>
+    <body>
+        <section class="header">
+            <nav>
+                <a href="index.html"><img src="images\YFG-logo.png"></a>
+                <div class="nav-links">
+                    <li><a href="index.html">HOME</a></li>
+                    <li><a href="about.html">ABOUT</a></li>
+                    <li><a href="How to apply.html">HOW TO APPLY</a></li>
+
+                    <li><a href="services.html">SERVICES</a></li>
+                    <li><a href="contact.html">CONTACT US</a></li>
+                </div>
+            </nav>
+
+
+<section class="contact-section">
+    <div class="section-header" data-aos="fade-down" data-aos-duration="800">
+        <h2>Our Branches</h2>
+        <p>Connect with us at any of our convenient locations. Our team is ready to assist you.</p>
+    </div>
+
+    <div class="branches-grid">
+
+        <article class="branch-card" data-aos="slide-up" data-aos-duration="800" data-aos-delay="100">
+            <div class="card-left">
+                <h4 class="card-heading">Address</h4>
+                <div class="card-underline"></div>
+                <h3 class="branch-name">Harare Branch</h3>
+                <ul class="contact-list">
+                    <li><i class="fa-solid fa-location-dot"></i> Office #7, 1st Floor, Nicoz House Building Cnr 1st & Nelson Mandela, Opp OK First Street</li>
+                    <li><i class="fa-brands fa-whatsapp"></i> 0779 398 229</li>
+                    <li><i class="fa-solid fa-phone"></i> +263 779 398 229</li>
+                    <li><i class="fa-solid fa-envelope"></i> info@yesfingroup.co.zw</li>
+                </ul>
+            </div>
+            <div class="card-right">
+                <h4 class="card-heading">Opening Hours</h4>
+                <div class="card-underline"></div>
+                <ul class="hours-list">
+                    <li>
+                        <span>Mon – Friday</span>
+                        <div class="time-pill">08:00 - 17:00 <i class="fa-regular fa-clock"></i></div>
+                    </li>
+                    <li>
+                        <span>Saturday</span>
+                        <div class="time-pill">08:00 - 12:30 <i class="fa-regular fa-clock"></i></div>
+                    </li>
+                </ul>
+            </div>
+        </article>
+
+        <article class="branch-card" data-aos="slide-up" data-aos-duration="800" data-aos-delay="200">
+            <div class="card-left">
+                <h4 class="card-heading">Address</h4>
+                <div class="card-underline"></div>
+                <h3 class="branch-name">Bulawayo Branch</h3>
+                <ul class="contact-list">
+                    <li><i class="fa-solid fa-location-dot"></i> Shop 3, Fidelity Life Centre, Cnr 11th Ave & Fife Street</li>
+                    <li><i class="fa-brands fa-whatsapp"></i> 0771 234 567</li>
+                    <li><i class="fa-solid fa-phone"></i> +263 9 887 234</li>
+                    <li><i class="fa-solid fa-envelope"></i> byo@yesfingroup.co.zw</li>
+                </ul>
+            </div>
+            <div class="card-right">
+                <h4 class="card-heading">Opening Hours</h4>
+                <div class="card-underline"></div>
+                <ul class="hours-list">
+                    <li>
+                        <span>Mon – Friday</span>
+                        <div class="time-pill">08:00 - 17:00 <i class="fa-regular fa-clock"></i></div>
+                    </li>
+                    <li>
+                        <span>Saturday</span>
+                        <div class="time-pill">08:30 - 11:30 <i class="fa-regular fa-clock"></i></div>
+                    </li>
+                </ul>
+            </div>
+        </article>
+
+        <article class="branch-card" data-aos="slide-up" data-aos-duration="800" data-aos-delay="300">
+            <div class="card-left">
+                <h4 class="card-heading">Address</h4>
+                <div class="card-underline"></div>
+                <h3 class="branch-name">Masvingo Branch</h3>
+                <ul class="contact-list">
+                    <li><i class="fa-solid fa-location-dot"></i> Ground Floor, Old Mutual Building, Robert Mugabe Way</li>
+                    <li><i class="fa-brands fa-whatsapp"></i> 0772 987 654</li>
+                    <li><i class="fa-solid fa-phone"></i> +263 39 226 789</li>
+                    <li><i class="fa-solid fa-envelope"></i> msv@yesfingroup.co.zw</li>
+                </ul>
+            </div>
+            <div class="card-right">
+                <h4 class="card-heading">Opening Hours</h4>
+                <div class="card-underline"></div>
+                <ul class="hours-list">
+                    <li>
+                        <span>Mon – Friday</span>
+                        <div class="time-pill">08:00 - 17:00 <i class="fa-regular fa-clock"></i></div>
+                    </li>
+                    <li>
+                        <span>Saturday</span>
+                        <div class="time-pill">Closed <i class="fa-regular fa-clock"></i></div>
+                    </li>
+                </ul>
+            </div>
+        </article>
+        
+        <article class="branch-card" data-aos="slide-up" data-aos-duration="800" data-aos-delay="400">
+            <div class="card-left">
+                <h4 class="card-heading">Address</h4>
+                <div class="card-underline"></div>
+                <h3 class="branch-name">Mutoko Branch</h3>
+                <ul class="contact-list">
+                    <li><i class="fa-solid fa-location-dot"></i> Stand 455, Mutoko Growth Point, Near Bus Terminus</li>
+                    <li><i class="fa-brands fa-whatsapp"></i> 0783 112 233</li>
+                    <li><i class="fa-solid fa-phone"></i> +263 783 112 233</li>
+                    <li><i class="fa-solid fa-envelope"></i> mutoko@yesfingroup.co.zw</li>
+                </ul>
+            </div>
+            <div class="card-right">
+                <h4 class="card-heading">Opening Hours</h4>
+                <div class="card-underline"></div>
+                <ul class="hours-list">
+                    <li>
+                        <span>Mon – Friday</span>
+                        <div class="time-pill">08:00 - 16:30 <i class="fa-regular fa-clock"></i></div>
+                    </li>
+                    <li>
+                        <span>Saturday</span>
+                        <div class="time-pill">08:00 - 12:00 <i class="fa-regular fa-clock"></i></div>
+                    </li>
+                </ul>
+            </div>
+        </article>
+
+        <article class="branch-card" data-aos="slide-up" data-aos-duration="800" data-aos-delay="500">
+            <div class="card-left">
+                <h4 class="card-heading">Address</h4>
+                <div class="card-underline"></div>
+                <h3 class="branch-name">Gokwe Branch</h3>
+                <ul class="contact-list">
+                    <li><i class="fa-solid fa-location-dot"></i> Office #2, Dhlamini Complex, Next to Fawcett, Gokwe Centre</li>
+                    <li><i class="fa-brands fa-whatsapp"></i> 0787 280 619</li>
+                    <li><i class="fa-solid fa-phone"></i> +263 787 280 619</li>
+                    <li><i class="fa-solid fa-envelope"></i> info@yesfingroup.co.zw</li>
+                </ul>
+            </div>
+            <div class="card-right">
+                <h4 class="card-heading">Opening Hours</h4>
+                <div class="card-underline"></div>
+                <ul class="hours-list">
+                    <li>
+                        <span>Mon – Friday</span>
+                        <div class="time-pill">08:00 - 17:00 <i class="fa-regular fa-clock"></i></div>
+                    </li>
+                    <li>
+                        <span>Saturday</span>
+                        <div class="time-pill">08:00 - 12:30 <i class="fa-regular fa-clock"></i></div>
+                    </li>
+                </ul>
+            </div>
+        </article>
+
+        <article class="branch-card" data-aos="slide-up" data-aos-duration="800" data-aos-delay="600">
+            <div class="card-left">
+                <h4 class="card-heading">Address</h4>
+                <div class="card-underline"></div>
+                <h3 class="branch-name">Nembudziya Branch</h3>
+                <ul class="contact-list">
+                    <li><i class="fa-solid fa-location-dot"></i> Room 1, V Saitis Complex</li>
+                    <li><i class="fa-brands fa-whatsapp"></i> 0718 950 713</li>
+                    <li><i class="fa-solid fa-phone"></i> +263 788 369 084</li>
+                    <li><i class="fa-solid fa-envelope"></i> info@yesfingroup.co.zw</li>
+                </ul>
+            </div>
+            <div class="card-right">
+                <h4 class="card-heading">Opening Hours</h4>
+                <div class="card-underline"></div>
+                <ul class="hours-list">
+                    <li>
+                        <span>Mon – Friday</span>
+                        <div class="time-pill">08:00 - 17:00 <i class="fa-regular fa-clock"></i></div>
+                    </li>
+                    <li>
+                        <span>Saturday</span>
+                        <div class="time-pill">08:00 - 12:30 <i class="fa-regular fa-clock"></i></div>
+                    </li>
+                </ul>
+            </div>
+        </article>
+
+        <article class="branch-card" data-aos="slide-up" data-aos-duration="800" data-aos-delay="700">
+            <div class="card-left">
+                <h4 class="card-heading">Address</h4>
+                <div class="card-underline"></div>
+                <h3 class="branch-name">Rusape Branch</h3>
+                <ul class="contact-list">
+                    <li><i class="fa-solid fa-location-dot"></i> Shop 2A, Manica House, Main Street</li>
+                    <li><i class="fa-brands fa-whatsapp"></i> 0775 556 677</li>
+                    <li><i class="fa-solid fa-phone"></i> +263 25 205 567</li>
+                    <li><i class="fa-solid fa-envelope"></i> rusape@yesfingroup.co.zw</li>
+                </ul>
+            </div>
+            <div class="card-right">
+                <h4 class="card-heading">Opening Hours</h4>
+                <div class="card-underline"></div>
+                <ul class="hours-list">
+                    <li>
+                        <span>Mon – Friday</span>
+                        <div class="time-pill">08:00 - 17:00 <i class="fa-regular fa-clock"></i></div>
+                    </li>
+                    <li>
+                        <span>Saturday</span>
+                        <div class="time-pill">09:00 - 12:00 <i class="fa-regular fa-clock"></i></div>
+                    </li>
+                </ul>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+
+
+
+<footer class="site-footer">
+        <div class="footer-content">
+
+            <div class="footer-col">
+                <h3>Contact Us</h3>
+                <p>
+                    Office #7, 5th Floor,<br>
+                    Tanganyika House Building,<br>
+                    Cnr Kwame & Third strt,<br>
+                    HARARE.
+                </p>
+                <a href="mailto:info@yesfingroup.co.zw">info@yesfingroup.co.zw</a>
+                <a href="tel:0779398229">0779 398 229</a>
+            </div>
+
+            <div class="footer-col">
+                <h3>Our Services</h3>
+                <a href="services.html">SSB USD Long Term Loans</a>
+                <a href="services.html">SSB ZWL Long Term Loans</a>
+                <a href="services.html">SSB Pay Day Loans</a>
+                <a href="services.html">Cash Long Term Loans</a>
+                <a href="services.html">Business Loans</a>
+                <a href="services.html">Pension Loans (PSB) USD Loans</a>
+            </div>
+
+            <div class="footer-col">
+                <h3>Main Links</h3>
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="services.html">Our Services</a>
+                <a href="How to apply.html">How To Apply</a>
+                <a href="contact.html">Contact Us</a>
+            </div>
+
+            <div class="footer-col">
+                <div class="logo-box">
+                    <img src="images\YFG-logo.png" alt="YES Financial Group">
+                </div>
+                <p class="slogan">YOUR SUCCESS IS OUR BUSINESS.</p>
+                <div class="footer-socials">
+                    <a href="contact.html"><i class="fab fa-facebook-f"></i></a>
+                    <a href="contact.html"><i class="fab fa-twitter"></i></a>
+                    <a href="contact.html"><i class="fab fa-youtube"></i></a>
+                    <a href="contact.html"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="copyright">
+                Copyright &copy;2025 YES Financial Group.
+            </div>
+            <div class="powered-by">
+                Powered by <a href="#">Ghost||Code zw 23</a>
+            </div>
+        </div>
+
+        <a href="#" class="float-whatsapp" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+
+        <a href="#" class="scroll-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
+            <i class="fas fa-chevron-up"></i>
+        </a>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+        <script>
+        AOS.init({
+            once: true,
+            mirror: false,
+            anchorPlacement: 'top-bottom',
+        });
+    </script>
+    </body>
+
+</html>
